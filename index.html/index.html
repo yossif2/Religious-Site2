@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌙 رفيق يوم عرفة والعيد</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;800&family=Noto+Naskh+Arabic:wght@400;700&display=swap');
+         :root {
+            --primary: #1a6b3c;
+            --primary-light: #2d9254;
+            --primary-dark: #0e4525;
+            --gold: #d4a843;
+            --gold-light: #f0d68a;
+            --gold-dark: #b8912e;
+            --white: #ffffff;
+            --cream: #faf8f0;
+            --light-bg: #f5f2e8;
+            --text-dark: #2c2c2c;
+            --text-medium: #555555;
+            --text-light: #888888;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', 'Noto Naskh Arabic', sans-serif;
+            background: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        
+        .islamic-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.03;
+            background-image: repeating-linear-gradient(0deg, transparent, transparent 50px, var(--primary) 50px, var(--primary) 51px), repeating-linear-gradient(90deg, transparent, transparent 50px, var(--primary) 50px, var(--primary) 51px);
+        }
+        
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 2px solid var(--gold-light);
+            transition: var(--transition);
+        }
+        
+        .navbar.scrolled {
+            box-shadow: var(--shadow);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 65px;
+        }
+        
+        .nav-logo {
+            font-family: 'Amiri', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-logo span {
+            font-size: 1.5rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            max-width: 70%;
+        }
+        
+        .nav-links::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-medium);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+            padding: 5px;
+        }
+        
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px 60px;
+            position: relative;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 40%, var(--primary-light) 100%);
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at center, rgba(212, 168, 67, 0.15) 0%, transparent 70%);
+            animation: rotateGlow 20s linear infinite;
+        }
+        
+        @keyframes rotateGlow {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+        }
+        
+        .hero-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+        
+        .hero h1 {
+            font-family: 'Amiri', serif;
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.15rem;
+            margin-bottom: 30px;
+            line-height: 1.9;
+        }
+        
+        .countdown-container {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius);
+            padding: 25px 30px;
+            margin-bottom: 30px;
+        }
+        
+        .countdown-label {
+            color: var(--gold-light);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .countdown-item {
+            text-align: center;
+            min-width: 75px;
+        }
+        
+        .countdown-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 10px 15px;
+            min-width: 65px;
+            display: block;
+        }
+        
+        .countdown-unit {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.8rem;
+            margin-top: 5px;
+        }
+        
+        .verse-box {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        
+        .verse-text {
+            font-family: 'Amiri', serif;
+            color: white;
+            font-size: 1.25rem;
+            line-height: 2;
+            margin-bottom: 10px;
+            transition: opacity 0.5s;
+        }
+        
+        .verse-source {
+            color: var(--gold-light);
+            font-size: 0.85rem;
+        }
+        
+        .btn-start {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--gold);
+            color: var(--primary-dark);
+            font-size: 1.15rem;
+            font-weight: 700;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Cairo', sans-serif;
+            box-shadow: 0 4px 20px rgba(212, 168, 67, 0.4);
+        }
+        
+        .btn-start:hover {
+            background: var(--gold-light);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(212, 168, 67, 0.5);
+        }
+        
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 80px 20px;
+        }
+        
+        .section-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-header h2 {
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .section-header p {
+            color: var(--text-medium);
+            font-size: 1rem;
+        }
+        
+        .section-divider {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+        
+        #dua {
+            background: var(--white);
+        }
+        
+        .dua-categories {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .dua-cat-btn {
+            padding: 10px 22px;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .dua-cat-btn:hover,
+        .dua-cat-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .dua-list {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .dua-card {
+            background: var(--cream);
+            border-radius: var(--radius);
+            padding: 25px;
+            position: relative;
+            border-right: 4px solid var(--gold);
+            transition: var(--transition);
+        }
+        
+        .dua-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+        
+        .dua-card.hidden {
+            display: none;
+        }
+        
+        .dua-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.15rem;
+            line-height: 2;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+        
+        .dua-copy-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .dua-copy-btn:hover {
+            background: var(--gold);
+            transform: scale(1.1);
+        }
+        
+        .dua-copy-btn.copied {
+            background: var(--gold);
+        }
+        
+        #adhkar {
+            background: var(--light-bg);
+        }
+        
+        .adhkar-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .adhkar-tab {
+            padding: 10px 25px;
+            border: none;
+            background: var(--white);
+            color: var(--text-medium);
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .adhkar-tab:hover,
+        .adhkar-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .adhkar-content {
+            display: none;
+        }
+        
+        .adhkar-content.active {
+            display: block;
+        }
+        
+        .dhikr-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .dhikr-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.1rem;
+            line-height: 1.9;
+            flex: 1;
+        }
+        
+        .dhikr-count {
+            background: var(--primary);
+            color: white;
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        
+        .tasbeeh-container {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .tasbeeh-circle {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 30px rgba(26, 107, 60, 0.3);
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .tasbeeh-circle:active {
+            transform: scale(0.95);
+            box-shadow: 0 4px 15px rgba(26, 107, 60, 0.4);
+        }
+        
+        .tasbeeh-count {
+            font-size: 4rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1;
+        }
+        
+        .tasbeeh-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        .tasbeeh-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .tasbeeh-btn {
+            padding: 10px 25px;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .tasbeeh-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .tasbeeh-select {
+            padding: 10px 20px;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            text-align: center;
+        }
+        
+        #dua-wall {
+            background: var(--white);
+        }
+        
+        .dua-wall-form {
+            background: var(--cream);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .dua-wall-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0d8c8;
+            border-radius: var(--radius-sm);
+            font-family: 'Amiri', serif;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            resize: none;
+            background: var(--white);
+            color: var(--text-dark);
+            direction: rtl;
+        }
+        
+        .dua-wall-form textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .dua-wall-form button {
+            margin-top: 15px;
+            padding: 12px 35px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .dua-wall-form button:hover {
+            background: var(--primary-dark);
+        }
+        
+        .dua-wall-list {
+            display: grid;
+            gap: 12px;
+        }
+        
+        .public-dua {
+            background: var(--cream);
+            border-radius: var(--radius);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 2px solid var(--gold-light);
+        }
+        
+        .public-dua-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+        
+        .amin-btn {
+            background: var(--gold);
+            color: var(--primary-dark);
+            border: none;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            font-size: 0.85rem;
+        }
+        
+        .amin-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .amin-count {
+            margin-right: 5px;
+            font-size: 0.8rem;
+        }
+        
+        #charity {
+            background: var(--white);
+        }
+        
+        .charity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .charity-card {
+            background: var(--cream);
+            border-radius: var(--radius);
+            padding: 30px 25px;
+            text-align: center;
+            transition: var(--transition);
+            border-bottom: 3px solid var(--gold);
+        }
+        
+        .charity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .charity-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .charity-card h3 {
+            font-family: 'Amiri', serif;
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .charity-card p {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+        }
+        
+        .charity-done-btn {
+            margin-top: 15px;
+            padding: 8px 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .charity-done-btn:hover {
+            background: var(--gold);
+        }
+        
+        .charity-done-btn.done {
+            background: var(--gold);
+            color: var(--primary-dark);
+        }
+        
+        #eid {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+        }
+        
+        #eid .section-header h2 {
+            color: white;
+        }
+        
+        #eid .section-header p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        #eid .section-divider {
+            background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+        }
+        
+        .eid-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .eid-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius);
+            padding: 30px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .eid-card-preview {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--text-dark);
+            border-radius: var(--radius-sm);
+            padding: 25px;
+            margin-bottom: 15px;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .eid-card-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .eid-card-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .eid-action-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+        
+        .btn-copy-card {
+            background: var(--gold);
+            color: var(--primary-dark);
+        }
+        
+        .custom-card-form {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius);
+            padding: 30px;
+            text-align: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .custom-card-form h3 {
+            font-family: 'Amiri', serif;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+        
+        .custom-card-form input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .custom-card-form input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .custom-card-form input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+        
+        .custom-card-preview {
+            background: white;
+            color: var(--text-dark);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin: 20px 0;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .custom-card-preview .eid-card-text {
+            font-size: 1.2rem;
+        }
+        
+        .generate-btn {
+            padding: 12px 35px;
+            background: var(--gold);
+            color: var(--primary-dark);
+            border: none;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .generate-btn:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+        }
+        
+        #wishes {
+            background: var(--light-bg);
+        }
+        
+        .wishes-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .wishes-intro {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .wishes-intro p {
+            color: var(--text-medium);
+            font-size: 0.95rem;
+        }
+        
+        .wishes-form {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        .wishes-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0d8c8;
+            border-radius: var(--radius-sm);
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            line-height: 1.8;
+            resize: vertical;
+            min-height: 100px;
+            background: var(--cream);
+            color: var(--text-dark);
+            direction: rtl;
+        }
+        
+        .wishes-form textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .wishes-form button {
+            margin-top: 12px;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+        }
+        
+        .wishes-form button:hover {
+            background: var(--primary-dark);
+        }
+        
+        .wishes-list {
+            display: grid;
+            gap: 12px;
+        }
+        
+        .wish-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .wish-card-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+        
+        .wish-card-date {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+        
+        .wish-achieved {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .wish-achieved input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+        
+        .wish-achieved label {
+            font-size: 0.85rem;
+            color: var(--text-medium);
+            cursor: pointer;
+        }
+        
+        .wish-delete-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .wish-delete-btn:hover {
+            color: #e74c3c;
+        }
+        
+        .wish-card.achieved {
+            opacity: 0.7;
+            border-right: 3px solid var(--gold);
+        }
+        
+        .wish-card.achieved .wish-card-text {
+            text-decoration: line-through;
+        }
+        
+        footer {
+            background: var(--primary-dark);
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            padding: 30px 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        footer p {
+            font-size: 0.9rem;
+        }
+        
+        footer .footer-dua {
+            font-family: 'Amiri', serif;
+            color: var(--gold-light);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        
+        .footer-credit {
+            color: var(--gold-light);
+            font-weight: 600;
+            margin-top: 15px;
+            font-size: 1rem;
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--primary);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            z-index: 9999;
+            transition: transform 0.4s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+        
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+        
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-top:hover {
+            background: var(--gold);
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 65px;
+                right: 0;
+                left: 0;
+                background: white;
+                flex-direction: column;
+                padding: 15px;
+                box-shadow: var(--shadow);
+                max-width: 100%;
+            }
+            .nav-links.show {
+                display: flex;
+            }
+            .nav-links a {
+                padding: 12px 15px;
+                text-align: center;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .countdown-value {
+                font-size: 1.8rem;
+                padding: 8px 12px;
+                min-width: 55px;
+            }
+            .countdown-item {
+                min-width: 60px;
+            }
+            .section-header h2 {
+                font-size: 1.7rem;
+            }
+            .dhikr-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            .charity-grid {
+                grid-template-columns: 1fr;
+            }
+            .eid-cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .public-dua {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+            .countdown {
+                gap: 8px;
+            }
+            .countdown-value {
+                font-size: 1.5rem;
+                padding: 6px 10px;
+            }
+            .tasbeeh-circle {
+                width: 180px;
+                height: 180px;
+            }
+            .tasbeeh-count {
+                font-size: 3rem;
+            }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .takbirat-box {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .takbirat-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.3rem;
+            line-height: 2;
+        }
+        
+        .takbirat-label {
+            color: var(--gold-light);
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="islamic-pattern"></div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo"><span>🌙</span> رفيق يوم عرفة والعيد</div>
+            <button class="menu-toggle" onclick="toggleMenu()" aria-label="القائمة">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">الرئيسية</a></li>
+                <li><a href="#dua">الأدعية</a></li>
+                <li><a href="#adhkar">الأذكار</a></li>
+                <li><a href="#dua-wall">ادعُ لأخيك</a></li>
+                <li><a href="#charity">الصدقة</a></li>
+                <li><a href="#eid">العيد</a></li>
+                <li><a href="#wishes">أمنياتي</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-icon">🌙</div>
+            <h1>رفيق يوم عرفة والعيد</h1>
+            <p>موقع مجاني يجمع كل ما يحتاجه المسلم في يوم عرفة والعيد في صفحة واحدة بسيطة وسهلة</p>
+            <div class="countdown-container">
+                <div class="countdown-label" id="countdownTitle">⏳ العد التنازلي ليوم عرفة</div>
+                <div class="countdown" id="countdown">
+                    <div class="countdown-item"><span class="countdown-value" id="days">00</span>
+                        <div class="countdown-unit">يوم</div>
+                    </div>
+                    <div class="countdown-item"><span class="countdown-value" id="hours">00</span>
+                        <div class="countdown-unit">ساعة</div>
+                    </div>
+                    <div class="countdown-item"><span class="countdown-value" id="minutes">00</span>
+                        <div class="countdown-unit">دقيقة</div>
+                    </div>
+                    <div class="countdown-item"><span class="countdown-value" id="seconds">00</span>
+                        <div class="countdown-unit">ثانية</div>
+                    </div>
+                </div>
+            </div>
+            <div class="verse-box">
+                <div class="verse-text" id="verseText">﴿ وَيَذْكُرُوا اسْمَ اللَّهِ فِي أَيَّامٍ مَّعْلُومَاتٍ ﴾</div>
+                <div class="verse-source" id="verseSource">سورة الحج - آية 28</div>
+            </div>
+            <button class="btn-start" onclick="document.getElementById('dua').scrollIntoView({behavior:'smooth'})">🤲 ابدأ يومك</button>
+        </div>
+    </section>
+
+    <section id="dua">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <h2>🤲 قسم الدعاء</h2>
+                <p>أدعية يوم عرفة مرتبة حسب الحاجة</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="dua-categories fade-in">
+                <button class="dua-cat-btn active" onclick="filterDuas('all', this)">الكل</button>
+                <button class="dua-cat-btn" onclick="filterDuas('self', this)">للنفس</button>
+                <button class="dua-cat-btn" onclick="filterDuas('family', this)">للأهل</button>
+                <button class="dua-cat-btn" onclick="filterDuas('rizq', this)">للرزق</button>
+                <button class="dua-cat-btn" onclick="filterDuas('success', this)">للنجاح</button>
+            </div>
+            <div class="dua-list fade-in" id="duaList"></div>
+        </div>
+    </section>
+
+    <section id="adhkar">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <h2>📿 قسم الأذكار</h2>
+                <p>أذكار الصباح والمساء والتكبيرات والسبحة الإلكترونية</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="adhkar-tabs fade-in">
+                <button class="adhkar-tab active" onclick="switchAdhkar('morning', this)">أذكار الصباح</button>
+                <button class="adhkar-tab" onclick="switchAdhkar('evening', this)">أذكار المساء</button>
+                <button class="adhkar-tab" onclick="switchAdhkar('takbirat', this)">التكبيرات</button>
+                <button class="adhkar-tab" onclick="switchAdhkar('tasbeeh', this)">السبحة</button>
+            </div>
+            <div class="adhkar-content active" id="morning">
+                <div id="morningAdhkar"></div>
+            </div>
+            <div class="adhkar-content" id="evening">
+                <div id="eveningAdhkar"></div>
+            </div>
+            <div class="adhkar-content" id="takbirat">
+                <div class="takbirat-box">
+                    <div class="takbirat-label">تكبيرات يوم عرفة والعيد</div>
+                    <div class="takbirat-text">اللهُ أكبَرُ اللهُ أكبَرُ اللهُ أكبَرُ<br>لا إلهَ إلا اللهُ واللهُ أكبَرُ<br>اللهُ أكبَرُ وللهِ الحمدُ<br><br>اللهُ أكبَرُ كبيرًا، والحمدُ لله كثيرًا، وسبحانَ اللهِ بُكرةً وأصيلًا<br><br>لا إلهَ إلا اللهُ وحدَه، صدَقَ وعدَه، ونصرَ
+                        عبدَه، وأعزَّ جندَه، وهزمَ الأحزابَ وحدَه<br>لا إلهَ إلا اللهُ ولا نعبُدُ إلا إيّاه، مُخلِصينَ له الدِّينَ ولو كرِهَ الكافرون</div>
+                </div>
+                <div class="takbirat-box">
+                    <div class="takbirat-label">صيغة أخرى</div>
+                    <div class="takbirat-text">اللهُ أكبَرُ اللهُ أكبَرُ اللهُ أكبَرُ<br>لا إلهَ إلا اللهُ<br>اللهُ أكبَرُ اللهُ أكبَرُ وللهِ الحمدُ</div>
+                </div>
+            </div>
+            <div class="adhkar-content" id="tasbeeh">
+                <div class="tasbeeh-container">
+                    <select class="tasbeeh-select" id="tasbeehSelect" onchange="changeTasbeeh()">
+                        <option value="سبحان الله">سبحان الله</option>
+                        <option value="الحمد لله">الحمد لله</option>
+                        <option value="الله أكبر">الله أكبر</option>
+                        <option value="لا إله إلا الله">لا إله إلا الله</option>
+                        <option value="أستغفر الله">أستغفر الله</option>
+                        <option value="لا حول ولا قوة إلا بالله">لا حول ولا قوة إلا بالله</option>
+                        <option value="اللهم صلِّ على محمد">اللهم صلِّ على محمد</option>
+                    </select>
+                    <div class="tasbeeh-circle" id="tasbeehCircle" onclick="incrementTasbeeh()">
+                        <div class="tasbeeh-count" id="tasbeehCount">0</div>
+                        <div class="tasbeeh-label" id="tasbeehLabel">اضغط للتسبيح</div>
+                    </div>
+                    <div id="tasbeehTarget" style="color: var(--text-light); margin-bottom: 10px;">الهدف: 33</div>
+                    <div class="tasbeeh-controls">
+                        <button class="tasbeeh-btn" onclick="resetTasbeeh()">🔄 إعادة</button>
+                        <button class="tasbeeh-btn" onclick="setTasbeehTarget()">🎯 هدف</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="dua-wall">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <h2>🕌 ادعُ لأخيك</h2>
+                <p>اكتب دعوة يؤمّن عليها الزوار</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="dua-wall-form fade-in">
+                <textarea id="publicDuaInput" placeholder="اكتب دعاءك هنا... مثل: اللهم اشف مرضى المسلمين" rows="3"></textarea>
+                <br>
+                <button onclick="addPublicDua()">🤲 انشر دعاءك</button>
+            </div>
+            <div class="dua-wall-list fade-in" id="duaWallList"></div>
+        </div>
+    </section>
+
+    <section id="charity">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <h2>💝 الصدقة والخير</h2>
+                <p>صدقات لا تحتاج مالًا - كل عمل صالح صدقة</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="charity-grid fade-in" id="charityGrid"></div>
+        </div>
+    </section>
+
+    <section id="eid">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <h2>🎉 قسم العيد</h2>
+                <p>بطاقات تهنئة جاهزة + أنشئ بطاقتك الخاصة</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="eid-cards-grid fade-in" id="eidCardsGrid"></div>
+            <div class="custom-card-form fade-in">
+                <h3>✍️ أنشئ بطاقة تهنئة باسم أي شخص</h3>
+                <input type="text" id="cardNameInput" placeholder="أدخل اسم الشخص...">
+                <div class="custom-card-preview">
+                    <div class="eid-card-text" id="customCardPreview">🌙 عيد مبارك<br><strong>---</strong><br>تقبّل الله منك ومن أهلِك<br>كل عام وأنت بخير</div>
+                </div>
+                <button class="generate-btn" onclick="generateCard()">✨ إنشاء البطاقة</button>
+                <div class="eid-card-actions" style="margin-top: 15px;">
+                    <button class="eid-action-btn btn-whatsapp" onclick="shareCustomWhatsApp()">📱 واتساب</button>
+                    <button class="eid-action-btn btn-copy-card" onclick="copyCustomCard()">📋 نسخ</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="wishes">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <h2>🌟 سجل أمنياتك عند الله</h2>
+                <p>اكتب أمنياتك ودعاءك وأحفظها عند الله - تبقى على جهازك فقط</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="wishes-container fade-in">
+                <div class="wishes-intro">
+                    <p>🤲 اكتب أمنياتك وأهدافك ودعاءك لنفسك. يحفظها الموقع على جهازك فقط بدون رفعها لأي خادم. وبعد سنة أو في يوم عرفة القادم، عد لترَ ما تحقّق منها.</p>
+                </div>
+                <div class="wishes-form">
+                    <textarea id="wishInput" placeholder="اكتب أمنيتك أو دعاءك هنا..."></textarea>
+                    <button onclick="addWish()">💾 حفظ الأمنية</button>
+                </div>
+                <div class="wishes-list" id="wishesList"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-dua">اللهم تقبّل منا صالح الأعمال</div>
+        <p>🌙 رفيق يوم عرفة والعيد - موقع مجاني لخدمة المسلمين</p>
+        <p style="margin-top: 5px; font-size: 0.8rem;">صُمم بـ ❤️ لوجه الله تعالى</p>
+        <p class="footer-credit">✨ تم التصميم بواسطة المهندس يوسف ابراهيم</p>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+    <script>
+        const versesAndHadiths = [{
+            text: "﴿ وَيَذْكُرُوا اسْمَ اللَّهِ فِي أَيَّامٍ مَّعْلُومَاتٍ ﴾",
+            source: "سورة الحج - آية 28"
+        }, {
+            text: "﴿ وَالْفَجْرِ * وَلَيَالٍ عَشْرٍ ﴾",
+            source: "سورة الفجر - آية 1-2"
+        }, {
+            text: "﴿ لِيَشْهَدُوا مَنَافِعَ لَهُمْ وَيَذْكُرُوا اسْمَ اللَّهِ فِي أَيَّامٍ مَّعْلُومَاتٍ ﴾",
+            source: "سورة الحج - آية 28"
+        }, {
+            text: "﴿ وَأَذِّن فِي النَّاسِ بِالْحَجِّ يَأْتُوكَ رِجَالًا وَعَلَىٰ كُلِّ ضَامِرٍ يَأْتِينَ مِن كُلِّ فَجٍّ عَمِيقٍ ﴾",
+            source: "سورة الحج - آية 27"
+        }, {
+            text: "« ما من يوم أفضل عند الله من يوم النحر، ثم يوم القرّ »",
+            source: "سنن أبي داود"
+        }, {
+            text: "« ما من أيام العمل الصالح فيها أحب إلى الله من هذه الأيام »",
+            source: "رواه البخاري"
+        }, {
+            text: "﴿ إِنَّ الصَّفَا وَالْمَرْوَةَ مِن شَعَائِرِ اللَّهِ ﴾",
+            source: "سورة البقرة - آية 158"
+        }, {
+            text: "« أفضل الدعاء دعاء يوم عرفة »",
+            source: "رواه الترمذي"
+        }, {
+            text: "﴿ فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ ﴾",
+            source: "سورة البقرة - آية 152"
+        }, {
+            text: "« الحج عرفة »",
+            source: "رواه أبو داود والنسائي"
+        }, {
+            text: "﴿ رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ ﴾",
+            source: "سورة البقرة - آية 201"
+        }, {
+            text: "« إن الله يباهي بأهل عرفات أهل السماء »",
+            source: "رواه مسلم"
+        }];
+
+        const duas = [{
+            category: 'self',
+            text: "اللهم إني أسألك الهدى والتقى والعفاف والغنى"
+        }, {
+            category: 'self',
+            text: "اللهم اغفر لي ذنبي كله، دقه وجله، وأوله وآخره، وعلانيته وسره"
+        }, {
+            category: 'self',
+            text: "اللهم إني أعوذ بك من الهم والحزن، وأعوذ بك من العجز والكسل، وأعوذ بك من الجبن والبخل، وأعوذ بك من غلبة الدين وقهر الرجال"
+        }, {
+            category: 'self',
+            text: "اللهم إني أسألك قلبًا سليمًا، ولسانًا صادقًا، وعلمًا نافعًا، وإيمانًا لا يرتد"
+        }, {
+            category: 'self',
+            text: "ربِّ اشْرَحْ لِي صَدْرِي * وَيَسِّرْ لِي أَمْرِي * وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي * يَفْقَهُوا قَوْلِي"
+        }, {
+            category: 'self',
+            text: "اللهم إني أسألك العفو والعافية في الدنيا والآخرة"
+        }, {
+            category: 'self',
+            text: "اللهم اجعلني من التوابين واجعلني من المتطهرين"
+        }, {
+            category: 'self',
+            text: "ربي زدني علمًا وارزقني فهمًا"
+        }, {
+            category: 'family',
+            text: "رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا"
+        }, {
+            category: 'family',
+            text: "اللهم اغفر لوالديّ وارحمهما وعافهما واعفُ عنهما وأكرم نزلهما ووسّع مدخلهما"
+        }, {
+            category: 'family',
+            text: "اللهم احفظ أهلِي وولدي ومن أحببتهم فيك، اللهم اجمعنا على طاعتك في الدنيا وعلى الخير في الآخرة"
+        }, {
+            category: 'family',
+            text: "اللهم بارك لي في أهلي وولدي وارزقني برهم وطاعتهم"
+        }, {
+            category: 'family',
+            text: "اللهم اجعل ذريتي ذرية صالحة تعبدك وحده لا شريك لك"
+        }, {
+            category: 'family',
+            text: "ربِّ هَبْ لِي مِن لَّدُنكَ ذُرِّيَّةً طَيِّبَةً ۖ إِنَّكَ سَمِيعُ الدُّعَاءِ"
+        }, {
+            category: 'rizq',
+            text: "اللهم ارزقني رزقًا واسعًا حلالًا طيبًا من غير كدٍّ ولا منّة ولا تبعة"
+        }, {
+            category: 'rizq',
+            text: "اللهم اكفني بحلالك عن حرامك وأغنني بفضلك عمن سواك"
+        }, {
+            category: 'rizq',
+            text: "اللهم إني أسألك علمًا نافعًا ورزقًا طيبًا وعملًا متقبلًا"
+        }, {
+            category: 'rizq',
+            text: "﴿ رَبَّنَا أَنزِلْ عَلَيْنَا مَائِدَةً مِّنَ السَّمَاءِ تَكُونُ لَنَا عِيدًا لِّأَوَّلِنَا وَآخِرِنَا وَآيَةً مِّنكَ وَارْزُقْنَا وَأَنتَ خَيْرُ الرَّازِقِينَ ﴾"
+        }, {
+            category: 'rizq',
+            text: "اللهم افتح لي أبواب رحمتك وارزقني من حيث لا أحتسب"
+        }, {
+            category: 'rizq',
+            text: "يا رزاق ارزقني وارزق كل مسلم رزقًا واسعًا"
+        }, {
+            category: 'success',
+            text: "اللهم وفقني في كل عمل أقدم عليه واجعل خاتمة أمري خيرًا"
+        }, {
+            category: 'success',
+            text: "اللهم سهّل كل صعب، يسّر كل عسير، وافتح لي أبواب التوفيق والنجاح"
+        }, {
+            category: 'success',
+            text: "اللهم إني أسألك نجاحًا في الدنيا والآخرة، وتوفيقًا في كل خطوة أخطوها"
+        }, {
+            category: 'success',
+            text: "رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَى وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ"
+        }, {
+            category: 'success',
+            text: "اللهم اجعلني من الناجحين الفائزين في الدنيا والآخرة"
+        }, {
+            category: 'success',
+            text: "اللهم ارزقني التوفيق في دراستي وعملي وحياتي كلها"
+        }, ];
+
+        const morningAdhkarData = [{
+            text: "أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",
+            count: "1"
+        }, {
+            text: "اللهم إني أصبحت أُشهدك وأُشهد حملة عرشك وملائكتك وجميع خلقك أنك أنت الله لا إله إلا أنت وحدك لا شريك لك وأن محمدًا عبدك ورسولك",
+            count: "4"
+        }, {
+            text: "سبحان الله وبحمده",
+            count: "100"
+        }, {
+            text: "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",
+            count: "10"
+        }, {
+            text: "اللهم إني أسألك العفو والعافية في الدنيا والآخرة",
+            count: "3"
+        }, {
+            text: "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم",
+            count: "3"
+        }, {
+            text: "رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد صلى الله عليه وسلم نبيًا",
+            count: "3"
+        }, {
+            text: "يا حي يا قيوم برحمتك أستغيث أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين",
+            count: "3"
+        }, ];
+
+        const eveningAdhkarData = [{
+            text: "أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",
+            count: "1"
+        }, {
+            text: "اللهم إني أمسيت أُشهدك وأُشهد حملة عرشك وملائكتك وجميع خلقك أنك أنت الله لا إله إلا أنت وحدك لا شريك لك وأن محمدًا عبدك ورسولك",
+            count: "4"
+        }, {
+            text: "أعوذ بكلمات الله التامات من شر ما خلق",
+            count: "3"
+        }, {
+            text: "اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير",
+            count: "1"
+        }, {
+            text: "سبحان الله وبحمده",
+            count: "100"
+        }, {
+            text: "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",
+            count: "10"
+        }, {
+            text: "اللهم إني أسألك العفو والعافية في الدنيا والآخرة",
+            count: "3"
+        }, {
+            text: "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم",
+            count: "3"
+        }, ];
+
+        const charityIdeas = [{
+            icon: "😊",
+            title: "تبسّم في وجه الناس",
+            desc: "تبسمك في وجه أخيك صدقة - ابتسم وستُكسب أجرًا عظيمًا"
+        }, {
+            icon: "🤝",
+            title: "مساعدة شخص",
+            desc: "ساعد محتاجًا في قضاء حاجة أو حمل شيء ثقيل"
+        }, {
+            icon: "📚",
+            title: "تعليم معلومة نافعة",
+            desc: "علّم شخصًا شيئًا نافعًا من دين أو علم أو مهارة"
+        }, {
+            icon: "👨‍👩‍👧‍👦",
+            title: "صلة رحم",
+            desc: "اتصل بقريبك أو زرهم وتفقد أحوالهم"
+        }, {
+            icon: "🧹",
+            title: "إماطة الأذى عن الطريق",
+            desc: "أزِل حجرًا أو زجاجًا أو أي أذى من طريق المسلمين"
+        }, {
+            icon: "💬",
+            title: "كلمة طيبة",
+            desc: "قل كلمة طيبة تشجع بها شخصًا أو تخفف عنه"
+        }, {
+            icon: "🕌",
+            title: "نشر العلم",
+            desc: "شارك حديثًا أو آية أو فائدة دينية مع غيرك"
+        }, {
+            icon: "🌱",
+            title: "غرس شجرة",
+            desc: "ازرع شجرة أو نبتة فكل ما يأكل منه مخلوق فهو صدقة"
+        }, {
+            icon: "🐾",
+            title: "الرحمة بالحيوان",
+            desc: "اسقِ كلبًا أو طيرًا عطشانًا، ففي كل كبد رطبة أجر"
+        }, {
+            icon: "🤫",
+            title: "ستر عيب مسلم",
+            desc: "استر عيب أخيك المسلم ولا تُشهر به"
+        }, {
+            icon: "👂",
+            title: "الاستماع لمحتاج",
+            desc: "أنصت لشخص يحتاج من يسمعه ويسليه"
+        }, {
+            icon: "📱",
+            title: "دعوة للخير",
+            desc: "شارك رابطًا نافعًا أو أدعية أو ذكر مع الآخرين"
+        }, ];
+
+        const eidCardTexts = [{
+            text: "🌙 عيد مبارك!\nتقبّل الله منا ومنكم\nصالح الأعمال\nكل عام وأنتم بخير"
+        }, {
+            text: "🎉 عيد أضحى مبارك!\nأعان الله الأمة الإسلامية\nعلى نصرة دينها\nوإعلاء كلمتها"
+        }, {
+            text: "✨ تقبّل الله طاعتكم\nوغفر زلاتكم\nوبارك في أيامكم\nعيد سعيد 🌙"
+        }, {
+            text: "🌙 اللهم بلغنا عيد الأضحى\nوأنت راضٍ عنا\nواجعله عيد خير وبركة\nعلى الأمة الإسلامية"
+        }, {
+            text: "🎊 عيد مبارك!\nأسأل الله أن يُفرّح قلبك\nويحقق أمنياتك\nويجمعنا في جنات النعيم"
+        }, {
+            text: "🌟 كل عام وأنتم إلى الله أقرب\nوبالخير أجزل\nوبالسرور أوفر\nعيد أضحى مبارك"
+        }, ];
+
+        const defaultPublicDuas = [{
+            text: "اللهم اشفِ مرضى المسلمين وعافهم",
+            amin: 47
+        }, {
+            text: "اللهم فرّج هم المهمومين واكشف كرب المكروبين",
+            amin: 38
+        }, {
+            text: "اللهم ارحم موتانا وموتى المسلمين وارحم والدينا",
+            amin: 52
+        }, {
+            text: "اللهم ارزق الأمة الإسلامية النصر والعزة",
+            amin: 31
+        }, {
+            text: "اللهم بارك لنا في أيام ذي الحجة وتقبل أعمالنا",
+            amin: 44
+        }, ];
+
+        let tasbeehCount = 0;
+        let tasbeehTarget = 33;
+        let currentVerseIndex = 0;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initCountdown();
+            rotateVerse();
+            renderDuas();
+            renderAdhkar('morning', morningAdhkarData);
+            renderAdhkar('evening', eveningAdhkarData);
+            renderPublicDuas();
+            renderCharityGrid();
+            renderEidCards();
+            loadWishes();
+            initScrollAnimations();
+            initNavScroll();
+        });
+
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('show');
+        }
+
+        function initNavScroll() {
+            window.addEventListener('scroll', () => {
+                document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+                document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 500);
+                const sections = document.querySelectorAll('section');
+                const navLinks = document.querySelectorAll('.nav-links a');
+                let current = '';
+                sections.forEach(section => {
+                    if (window.scrollY >= section.offsetTop - 100) current = section.getAttribute('id');
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+                });
+            });
+            document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => document.getElementById('navLinks').classList.remove('show')));
+        }
+
+        function initCountdown() {
+            const arafahDate = new Date('2026-05-27T05:00:00');
+            const eidDate = new Date('2026-05-28T05:00:00');
+            const now = new Date();
+            let targetDate = arafahDate;
+            let title = "⏳ العد التنازلي ليوم عرفة";
+            if (now >= arafahDate && now < eidDate) {
+                title = "🎉 اليوم هو يوم عرفة!";
+                targetDate = null;
+            } else if (now >= eidDate) {
+                title = "🎊 عيد مبارك! تقبل الله";
+                targetDate = null;
+            }
+            document.getElementById('countdownTitle').textContent = title;
+            if (targetDate) {
+                updateCountdown(targetDate);
+                setInterval(() => updateCountdown(targetDate), 1000);
+            } else {
+                document.getElementById('days').textContent = '🎉';
+                document.getElementById('hours').textContent = '';
+                document.getElementById('minutes').textContent = '';
+                document.getElementById('seconds').textContent = '';
+            }
+        }
+
+        function updateCountdown(target) {
+            const now = new Date();
+            const diff = target - now;
+            if (diff <= 0) {
+                document.getElementById('countdownTitle').textContent = "🎉 اليوم هو يوم عرفة!";
+                document.getElementById('days').textContent = '🎉';
+                document.getElementById('hours').textContent = '';
+                document.getElementById('minutes').textContent = '';
+                document.getElementById('seconds').textContent = '';
+                return;
+            }
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        function rotateVerse() {
+            setInterval(() => {
+                currentVerseIndex = (currentVerseIndex + 1) % versesAndHadiths.length;
+                const verseEl = document.getElementById('verseText');
+                const sourceEl = document.getElementById('verseSource');
+                verseEl.style.opacity = '0';
+                setTimeout(() => {
+                    verseEl.textContent = versesAndHadiths[currentVerseIndex].text;
+                    sourceEl.textContent = versesAndHadiths[currentVerseIndex].source;
+                    verseEl.style.opacity = '1';
+                }, 500);
+            }, 8000);
+        }
+
+        function renderDuas() {
+            const list = document.getElementById('duaList');
+            list.innerHTML = '';
+            duas.forEach(dua => {
+                list.innerHTML += `<div class="dua-card" data-category="${dua.category}"><div class="dua-text">${dua.text}</div><button class="dua-copy-btn" onclick="copyDua(this, '${dua.text.replace(/'/g, "\\'")}')" title="نسخ">📋</button></div>`;
+            });
+        }
+
+        function filterDuas(category, btn) {
+            document.querySelectorAll('.dua-cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.dua-card').forEach(card => {
+                card.classList.toggle('hidden', category !== 'all' && card.dataset.category !== category);
+            });
+        }
+
+        function copyDua(btn, text) {
+            navigator.clipboard.writeText(text).then(() => {
+                btn.textContent = '✅';
+                btn.classList.add('copied');
+                showToast('تم نسخ الدعاء ✅');
+                setTimeout(() => {
+                    btn.textContent = '📋';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        function renderAdhkar(type, data) {
+            const container = document.getElementById(type + 'Adhkar');
+            container.innerHTML = '';
+            data.forEach(dhikr => {
+                container.innerHTML += `<div class="dhikr-card"><div class="dhikr-text">${dhikr.text}</div><div class="dhikr-count">×${dhikr.count}</div></div>`;
+            });
+        }
+
+        function switchAdhkar(type, btn) {
+            document.querySelectorAll('.adhkar-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.adhkar-content').forEach(c => c.classList.remove('active'));
+            document.getElementById(type).classList.add('active');
+        }
+
+        function incrementTasbeeh() {
+            tasbeehCount++;
+            document.getElementById('tasbeehCount').textContent = tasbeehCount;
+            if (tasbeehTarget > 0 && tasbeehCount >= tasbeehTarget) showToast('ما شاء الله! أتممت ' + tasbeehTarget + ' ✅');
+            if (navigator.vibrate) navigator.vibrate(30);
+        }
+
+        function resetTasbeeh() {
+            tasbeehCount = 0;
+            document.getElementById('tasbeehCount').textContent = '0';
+        }
+
+        function changeTasbeeh() {
+            resetTasbeeh();
+        }
+
+        function setTasbeehTarget() {
+            const targets = [33, 34, 100, 1000, 0];
+            const labels = ['33', '34', '100', '1000', 'بلا حد'];
+            const current = targets.indexOf(tasbeehTarget);
+            const next = (current + 1) % targets.length;
+            tasbeehTarget = targets[next];
+            document.getElementById('tasbeehTarget').textContent = 'الهدف: ' + labels[next];
+            resetTasbeeh();
+        }
+
+        function renderPublicDuas() {
+            const list = document.getElementById('duaWallList');
+            let allDuas = JSON.parse(localStorage.getItem('publicDuas') || '[]');
+            if (allDuas.length === 0) {
+                allDuas = defaultPublicDuas.map(d => ({...d,
+                    id: Date.now() + Math.random()
+                }));
+                localStorage.setItem('publicDuas', JSON.stringify(allDuas));
+            }
+            list.innerHTML = '';
+            allDuas.forEach(dua => {
+                list.innerHTML += `<div class="public-dua"><div class="public-dua-text">${dua.text}</div><button class="amin-btn" onclick="aminDua(${dua.id})">🤲 آمين <span class="amin-count">(${dua.amin || 0})</span></button></div>`;
+            });
+        }
+
+        function addPublicDua() {
+            const input = document.getElementById('publicDuaInput');
+            const text = input.value.trim();
+            if (!text) {
+                showToast('اكتب دعاءك أولاً');
+                return;
+            }
+            let allDuas = JSON.parse(localStorage.getItem('publicDuas') || '[]');
+            if (allDuas.length === 0) allDuas = defaultPublicDuas.map(d => ({...d,
+                id: Date.now() + Math.random()
+            }));
+            allDuas.unshift({
+                text,
+                id: Date.now(),
+                amin: 0
+            });
+            localStorage.setItem('publicDuas', JSON.stringify(allDuas));
+            input.value = '';
+            renderPublicDuas();
+            showToast('تم نشر دعائك - جاري فتح الواتساب 📱');
+
+            // إرسال الدعاء للواتساب تلقائيًا
+            const phone = '201017651784';
+            const message = `✨ دعاء جديد من موقع رفيق يوم عرفة والعيد:\n\n"${text}"\n\nاللهم تقبل من الجميع 🤲`;
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        function aminDua(id) {
+            let allDuas = JSON.parse(localStorage.getItem('publicDuas') || '[]');
+            const dua = allDuas.find(d => d.id === id);
+            if (dua) {
+                dua.amin = (dua.amin || 0) + 1;
+                localStorage.setItem('publicDuas', JSON.stringify(allDuas));
+                renderPublicDuas();
+                showToast('آمين! اللهم آمين 🤲');
+            }
+        }
+
+        function renderCharityGrid() {
+            const grid = document.getElementById('charityGrid');
+            grid.innerHTML = '';
+            charityIdeas.forEach((idea, i) => {
+                const isDone = localStorage.getItem('charity_' + i) === 'done';
+                grid.innerHTML += `<div class="charity-card"><div class="charity-icon">${idea.icon}</div><h3>${idea.title}</h3><p>${idea.desc}</p><button class="charity-done-btn ${isDone ? 'done' : ''}" onclick="toggleCharity(${i}, this)">${isDone ? '✅ تمّ' : '🤲 فعلتُ هذا'}</button></div>`;
+            });
+        }
+
+        function toggleCharity(index, btn) {
+            const isDone = localStorage.getItem('charity_' + index) === 'done';
+            if (isDone) {
+                localStorage.removeItem('charity_' + index);
+                btn.classList.remove('done');
+                btn.textContent = '🤲 فعلتُ هذا';
+            } else {
+                localStorage.setItem('charity_' + index, 'done');
+                btn.classList.add('done');
+                btn.textContent = '✅ تمّ';
+                showToast('بارك الله فيك! 💝');
+            }
+        }
+
+        function renderEidCards() {
+            const grid = document.getElementById('eidCardsGrid');
+            grid.innerHTML = '';
+            eidCardTexts.forEach((card, i) => {
+                const text = card.text.replace(/\n/g, '<br>');
+                grid.innerHTML += `<div class="eid-card"><div class="eid-card-preview"><div class="eid-card-text">${text}</div></div><div class="eid-card-actions"><button class="eid-action-btn btn-whatsapp" onclick="shareWhatsApp(${i})">📱 واتساب</button><button class="eid-action-btn btn-copy-card" onclick="copyEidCard(${i})">📋 نسخ</button></div></div>`;
+            });
+        }
+
+        function shareWhatsApp(index) {
+            window.open(`https://wa.me/?text=${encodeURIComponent(eidCardTexts[index].text)}`, '_blank');
+        }
+
+        function copyEidCard(index) {
+            navigator.clipboard.writeText(eidCardTexts[index].text).then(() => showToast('تم نسخ البطاقة ✅'));
+        }
+
+        function generateCard() {
+            const name = document.getElementById('cardNameInput').value.trim() || '---';
+            const preview = `🌙 عيد مبارك\n<strong>${name}</strong>\nتقبّل الله منك ومن أهلِك\nكل عام وأنت بخير`;
+            document.getElementById('customCardPreview').innerHTML = preview.replace(/\n/g, '<br>');
+        }
+
+        function shareCustomWhatsApp() {
+            const preview = document.getElementById('customCardPreview').innerText;
+            window.open(`https://wa.me/?text=${encodeURIComponent(preview)}`, '_blank');
+        }
+
+        function copyCustomCard() {
+            const preview = document.getElementById('customCardPreview').innerText;
+            navigator.clipboard.writeText(preview).then(() => showToast('تم نسخ البطاقة ✅'));
+        }
+
+        function loadWishes() {
+            const wishes = JSON.parse(localStorage.getItem('wishes') || '[]');
+            renderWishesList(wishes);
+        }
+
+        function addWish() {
+            const input = document.getElementById('wishInput');
+            const text = input.value.trim();
+            if (!text) {
+                showToast('اكتب أمنيتك أولاً');
+                return;
+            }
+            const wishes = JSON.parse(localStorage.getItem('wishes') || '[]');
+            wishes.unshift({
+                id: Date.now(),
+                text,
+                date: new Date().toLocaleDateString('ar-EG', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                }),
+                achieved: false
+            });
+            localStorage.setItem('wishes', JSON.stringify(wishes));
+            input.value = '';
+            renderWishesList(wishes);
+            showToast('تم حفظ أمنيتك عند الله 🌟');
+        }
+
+        function renderWishesList(wishes) {
+            const list = document.getElementById('wishesList');
+            list.innerHTML = '';
+            if (wishes.length === 0) {
+                list.innerHTML = '<p style="text-align:center; color: var(--text-light); padding: 20px;">لم تكتب أي أمنيات بعد... ابدأ الآن ✍️</p>';
+                return;
+            }
+            wishes.forEach(wish => {
+                list.innerHTML += `<div class="wish-card ${wish.achieved ? 'achieved' : ''}"><button class="wish-delete-btn" onclick="deleteWish(${wish.id})">🗑️</button><div class="wish-card-text">${wish.text}</div><div class="wish-card-date">📅 ${wish.date}</div><div class="wish-achieved"><input type="checkbox" id="wish_${wish.id}" ${wish.achieved ? 'checked' : ''} onchange="toggleAchieved(${wish.id})"><label for="wish_${wish.id}">تحققت هذه الأمنية ✅</label></div></div>`;
+            });
+        }
+
+        function toggleAchieved(id) {
+            let wishes = JSON.parse(localStorage.getItem('wishes') || '[]');
+            const wish = wishes.find(w => w.id === id);
+            if (wish) {
+                wish.achieved = !wish.achieved;
+                localStorage.setItem('wishes', JSON.stringify(wishes));
+                renderWishesList(wishes);
+                if (wish.achieved) showToast('الحمد لله! تحققت أمنيتك 🎉');
+            }
+        }
+
+        function deleteWish(id) {
+            if (!confirm('هل تريد حذف هذه الأمنية؟')) return;
+            let wishes = JSON.parse(localStorage.getItem('wishes') || '[]');
+            wishes = wishes.filter(w => w.id !== id);
+            localStorage.setItem('wishes', JSON.stringify(wishes));
+            renderWishesList(wishes);
+            showToast('تم الحذف');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, {
+                threshold: 0.1
+            });
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        }
+    </script>
+</body>
+
+</html>
